@@ -12,6 +12,7 @@
  *  4) Son mesajı müşteriden olan ve bekleyen önerisi olmayan çift için cevap önerisi hazırlar.
  *  5) Numarası gizli (LID) olup panelde bulunamayan yazışmayı sahibine Telegram'dan bildirir.
  */
+import { sweepOutcomes } from "@/lib/ai-couples/wa-outcome";
 import { mkdir, readFile, rename, writeFile } from "fs/promises";
 import path from "path";
 import { dataPath } from "@/lib/data-dir";
@@ -171,7 +172,9 @@ export function maybeReconcile(): void {
   void reconcileWa({ hours: 30 })
     .catch((e) => console.error("[wa-reconcile]", e))
     .then(() => unansweredDigest())
-    .catch((e) => console.error("[wa-digest]", e));
+    .catch((e) => console.error("[wa-digest]", e))
+    .then(() => sweepOutcomes())
+    .catch((e) => console.error("[wa-outcome]", e));
 }
 
 /**

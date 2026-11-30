@@ -7,6 +7,7 @@
  * GELEN (direction:"in"): çiftin cevabı. `intent` gönderilmezse metinden tahmin edilir:
  *   stop / booked_elsewhere → KARA LİSTE, thinking → Ilık + 7 gün takip.
  */
+import { OUTCOME_MARK, scheduleOutcomeCheck } from "@/lib/ai-couples/wa-outcome";
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { requireAiApi } from "@/lib/ai-couples/auth";
@@ -173,6 +174,9 @@ export async function POST(request: Request, { params }: Ctx) {
     }
     // gelen mesaj — kara listedeki çiftin kaydı bozulmaz (mesaj sadece kayda düşer)
     if (next.contactLocked) return next;
+    if (next.status === "lost" && intent === "interested" && [...next.timeline].reverse().find((e) => e.type === "lost")?.text.startsWith(OUTCOME_MARK)) {
+      next = { ...next, status: "contacted", grade: "warm", timeline: [...next.timeline, { at: msg.at, type: "edit", text: "Kapatılmıştı, müşteri tekrar ilgiyle yazdı — yeniden açıldı" }] };
+    }
     // Müşteri yazdıysa artık "yeni talep" değildir (ilk arama gibi aranmasın)
     if (next.status === "new") next = { ...next, status: "contacted" };
     if (intent === "stop") return lockCouple(next, "Mesajla iletişim istemediğini söyledi", now);
@@ -223,6 +227,8 @@ export async function POST(request: Request, { params }: Ctx) {
   if (direction === "out" && kind === "reply" && updated && !backfill) {
     void onOwnerReply(id, text).catch((e) => console.error("[wa-learning]", e));
   }
+  // Sahibi ya da müşteri yazdı → yazışmayı oku: iş bitti mi (şehir dışı, vazgeçti, sahibi kapattı), ertelendi mi, devam mı?
+  if (updated && channel === "whatsapp" && (direction === "in" || kind === "reply")) scheduleOutcomeCheck(id);
 
   // Gelen her cevap Telegram'a (otomatik cevap YOK; sahibi/ekip cevaplar)
   if (direction === "in" && updated && !backfill) {

@@ -363,7 +363,7 @@ export function detectInboundIntent(text: string): InboundIntent {
     return "stop";
   }
   // "Sizinle anlaştık" yanlışlıkla kilitlemesin diye yalnızca "başka" geçen kalıplar.
-  if (!asking && /(baska (bir )?(fotografci|firma|yer|ekip)|baskasiyla anlastik|baska yerle anlastik|fotografcimiz var|fotografci bulduk|fotografci ayarladik)/.test(t)) {
+  if (!asking && /(baska (bir )?(fotografci|firma|yer|ekip)|baskasiyla anlastik|baska yerle anlastik|fotografcimiz var|fotografci bulduk|fotografci ayarladik|fotografci(yi|mizi)? tuttu[km]|tuttu[km] fotografci|(^| )(biz|ben) tuttu[km]( |$)|fotografci(yi)? (hallettik|anlastik|bulduk)|(biz|ben) (ayarladi[km]|hallett[ik]+|anlasti[km])( |$)|cekim(i|ci)? (ayarladik|hallettik|tuttuk))/.test(t)) {
     return "booked_elsewhere";
   }
   if (!asking && /(ilgilenmiyor|butce(miz)? (uymuyor|yetmiyor|uygun degil)|vazgectik|dusunmuyoruz)/.test(t)) {
