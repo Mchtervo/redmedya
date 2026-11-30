@@ -18,6 +18,8 @@ export async function GET(request: Request) {
   const limit = Math.min(50, Math.max(1, Number(new URL(request.url).searchParams.get("limit")) || 20));
   let actions = await buildQueue(new Date(), limit);
   const auto = await readAutomation();
+  // ANA DURDURMA: otomatik arama ve mesaj yok (cevap önerileri ve kaçan mesaj toplama çalışmaya devam eder)
+  if (auto.autoPaused) actions = [];
   // WhatsApp kısıtlıyken (manuel mod): WhatsApp işleri n8n'e verilmez; hepsi sahibine Telegram'dan kopyala-gönder olarak gider
   if (isWaManual(auto)) {
     const wa = actions.filter((a) => a.type === "whatsapp");

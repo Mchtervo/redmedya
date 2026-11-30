@@ -2,6 +2,7 @@
  * Aramadan / mesajdan hemen önce son kontrol.
  * GET ?channel=call|whatsapp|sms → { allowed, reason?, capacity? }
  */
+import { readAutomation } from "@/lib/ai-couples/automation";
 import { NextResponse } from "next/server";
 import { requireAiApi } from "@/lib/ai-couples/auth";
 import { bad } from "@/lib/ai-couples/http";
@@ -19,7 +20,9 @@ export async function GET(request: Request, { params }: Ctx) {
   if (!["call", "whatsapp", "sms"].includes(ch)) return bad("channel: call | whatsapp | sms");
   const couple = await getCouple((await params).id);
   if (!couple) return bad("Bulunamadı", 404);
-  const decision = canContact(couple, ch as ContactChannel);
+  const decision = (await readAutomation()).autoPaused
+    ? { allowed: false as const, reason: "Otomasyon durduruldu — otomatik arama / mesaj yok" }
+    : canContact(couple, ch as ContactChannel);
   const capacity = await getCapacityForDate(couple.weddingDate);
   return NextResponse.json({
     ok: true,

@@ -36,10 +36,16 @@ export type AiAutomation = {
   igAiTestUsers: string[];
   /** WhatsApp kısıtlıyken: bu zamana kadar giden mesajlar müşteriye gitmez, Telegram'a kopyala-gönder olarak gelir */
   waManualUntil?: string;
+  /**
+   * ANA DURDURMA: true iken HİÇBİR otomatik arama, hatırlatma, kampanya ya da karşılama mesajı çıkmaz.
+   * Sadece sahibinin elle yazdığı mesajlar ve onayladığı cevap önerileri gider.
+   * Ayar dosyasında yoksa DURDURULMUŞ sayılır (sahibi açıkça açana kadar kapalı).
+   */
+  autoPaused: boolean;
   updatedAt?: string;
 };
 
-export const AUTOMATION_DEFAULT: AiAutomation = { waPerDay: 25, waGapMin: 5, waGapMax: 9, callsPerDay: 40, callGapMin: 2, fuMsgDay: FOLLOW_DAYS_DEFAULT.msg, fuCallDay: FOLLOW_DAYS_DEFAULT.call, fuLastDay: FOLLOW_DAYS_DEFAULT.last, waAiMode: "test", waAiTestPhones: [], igAiMode: "test", igAiTestUsers: [] };
+export const AUTOMATION_DEFAULT: AiAutomation = { waPerDay: 25, waGapMin: 5, waGapMax: 9, callsPerDay: 40, callGapMin: 2, fuMsgDay: FOLLOW_DAYS_DEFAULT.msg, fuCallDay: FOLLOW_DAYS_DEFAULT.call, fuLastDay: FOLLOW_DAYS_DEFAULT.last, waAiMode: "test", waAiTestPhones: [], igAiMode: "test", igAiTestUsers: [], autoPaused: true };
 
 export const AUTOMATION_LIMITS = {
   waPerDay: [1, 100],
@@ -76,6 +82,7 @@ export function cleanAutomation(input: Partial<Record<keyof AiAutomation, unknow
       ? [...new Set(input.igAiTestUsers.flatMap((u) => String(u).split(/[,; \n]/)).map((u) => u.trim().replace(/^@/, "").toLowerCase()).filter((u) => /^[a-z0-9._]{1,30}$/.test(u)))].slice(0, 10)
       : cur.igAiTestUsers,
     waManualUntil: typeof input.waManualUntil === "string" ? (input.waManualUntil && !Number.isNaN(Date.parse(input.waManualUntil)) ? new Date(input.waManualUntil).toISOString() : undefined) : cur.waManualUntil,
+    autoPaused: typeof input.autoPaused === "boolean" ? input.autoPaused : cur.autoPaused,
   };
   if (next.waGapMax < next.waGapMin) next.waGapMax = next.waGapMin;
   if (next.fuCallDay < next.fuMsgDay) next.fuCallDay = next.fuMsgDay;

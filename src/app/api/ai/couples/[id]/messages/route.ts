@@ -106,6 +106,9 @@ export async function POST(request: Request, { params }: Ctx) {
     if (kind === "follow_up" && c.followUpSentAt) return { allowed: false, reason: "Takip mesajı zaten gönderildi" };
     return { allowed: true };
   };
+  if (direction === "out" && !fromPhone && kind !== "reply" && kind !== "ai" && (await readAutomation()).autoPaused) {
+    return NextResponse.json({ ok: false, allowed: false, reason: "Otomasyon durduruldu — otomatik mesaj gönderilmiyor" }, { status: 423 });
+  }
   if (direction === "out" && !fromPhone && isWaManual(await readAutomation()) && channel === "whatsapp") {
     // Kampanya (soğuk liste) bu sürede tamamen durur; diğerleri sahibine kopyala-gönder olarak gider
     if (existing.sourceRef === "kampanya-2027" && !existing.messages.some((m) => m.direction === "in")) {
