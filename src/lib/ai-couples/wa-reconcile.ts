@@ -19,7 +19,7 @@ import { dataPath } from "@/lib/data-dir";
 import { siteConfig } from "@/config/site";
 import { getAiApiToken } from "@/lib/ai-couples/auth";
 import { readIntegrations } from "@/lib/ai-couples/integrations";
-import { readAutomation, isWaManual } from "@/lib/ai-couples/automation";
+import { readAutomation, isWaManual, isAiOff } from "@/lib/ai-couples/automation";
 import { normalizePhone, displayPhone } from "@/lib/ai-couples/rules";
 import { getCouple, mutateCouple, readCouples } from "@/lib/ai-couples/store";
 import { lidPhone, rememberLid, resolveLid } from "@/lib/ai-couples/wa-lid";
@@ -169,12 +169,19 @@ let lastRun = 0;
 export function maybeReconcile(): void {
   if (running || Date.now() - lastRun < 15 * 60_000) return;
   lastRun = Date.now();
-  void reconcileWa({ hours: 30 })
+  void readAutomation()
+    .then((a) => (isAiOff(a) ? null : runBackground()))
+    .catch((e) => console.error("[wa-reconcile]", e));
+}
+
+function runBackground(): Promise<unknown> {
+  return reconcileWa({ hours: 30 })
     .catch((e) => console.error("[wa-reconcile]", e))
     .then(() => unansweredDigest())
     .catch((e) => console.error("[wa-digest]", e))
     .then(() => sweepOutcomes())
     .catch((e) => console.error("[wa-outcome]", e));
+  // (maybeReconcile'ın devamı yukarıda)
 }
 
 /**

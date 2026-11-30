@@ -9,6 +9,7 @@
  *
  * Dosyalar: DATA_DIR/ai-wa-rules.json, DATA_DIR/ai-wa-examples.json
  */
+import { isAiOff, readAutomation } from "@/lib/ai-couples/automation";
 import { randomUUID } from "crypto";
 import { mkdir, readFile, rename, writeFile } from "fs/promises";
 import path from "path";
@@ -145,6 +146,7 @@ const analyzing = new Set<string>();
 /** messages uç noktası çağırır: sahibi (telefondan / panelden) müşteriye yazdı */
 export async function onOwnerReply(coupleId: string, text: string): Promise<void> {
   if (!isUsable(text)) return;
+  if (isAiOff(await readAutomation())) { await matchOwnerReply(coupleId, text).catch(() => null); return; } // yapay zekâ kapalı: sadece bekleyen öneri kapanır
   const match = await matchOwnerReply(coupleId, text);
   if (match?.kind === "approval") return; // onaylanan önerinin kendisi — sahibinin yazısı değil
   // Asistanın önerisini kopyalayıp göndermiş → örnek değil (asistan kendini örnek almasın)

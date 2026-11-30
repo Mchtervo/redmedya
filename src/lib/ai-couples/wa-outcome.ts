@@ -11,6 +11,7 @@
  *   bekle  → müşteri belirli bir süre istedi ("şubatta döneriz") → takip o tarihe ertelenir
  * Emin değilse her zaman "devam". Her kapatma / erteleme sahibine Telegram'dan bildirilir (panelden geri alınabilir).
  */
+import { isAiOff, readAutomation } from "@/lib/ai-couples/automation";
 import { readIntegrations } from "@/lib/ai-couples/integrations";
 import { getCouple, mutateCouple, readCouples } from "@/lib/ai-couples/store";
 import { docNote, isDelivered } from "@/lib/ai-couples/doc-note";
@@ -86,6 +87,7 @@ Sadece şu JSON'u yaz: {"karar":"devam|kapat|bekle","sebep":"sahibi için tek k�
 
 /** Tek çifti değerlendir ve kararı uygula. Döner: uygulanan karar (değerlendirilemediyse null) */
 export async function assessOutcome(coupleId: string, opts: { dry?: boolean } = {}): Promise<(Verdict & { name: string }) | null> {
+  if (isAiOff(await readAutomation())) return null; // yapay zekâ tamamen kapalı
   const c = await getCouple(coupleId);
   if (!c || !eligible(c)) return null;
   const seen = lastMsgAt(c);

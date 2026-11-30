@@ -111,6 +111,11 @@ export async function writeAutomation(a: AiAutomation): Promise<AiAutomation> {
   return out;
 }
 
+/** Yapay zekâ TAMAMEN kapalı mı? (otomasyon durdurulmuş + cevap önerisi kapalı) → arka plandaki yapay zekâ işleri de çalışmaz */
+export function isAiOff(a: AiAutomation): boolean {
+  return a.autoPaused && a.waAiMode === "off";
+}
+
 /** WhatsApp manuel mod açık mı (kısıtlama süresince) */
 export function isWaManual(a: AiAutomation, now = Date.now()): boolean {
   return Boolean(a.waManualUntil && Date.parse(a.waManualUntil) > now);

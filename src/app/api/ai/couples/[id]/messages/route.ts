@@ -24,7 +24,7 @@ import { sendTelegramMessage } from "@/lib/lead-notify";
 import { getCouple, mutateCouple } from "@/lib/ai-couples/store";
 import { parseCallbackTime } from "@/lib/ai-couples/callback-time";
 import { onOwnerReply } from "@/lib/ai-couples/wa-learning";
-import { isWaManual, readAutomation } from "@/lib/ai-couples/automation";
+import { isAiOff, isWaManual, readAutomation } from "@/lib/ai-couples/automation";
 import { forwardManual } from "@/lib/ai-couples/wa-manual";
 import { describeWaMedia, type WaMediaMeta } from "@/lib/ai-couples/wa-media";
 import type { AiCouple, AiMessageChannel, AiMessageRecord } from "@/types/ai-couples";
@@ -83,7 +83,7 @@ export async function POST(request: Request, { params }: Ctx) {
   let text = text0;
   if (media && waId) {
     const echo = fromPhone && existing.messages.some((m) => m.direction === "out" && /^\[(PDF|belge|fotoğraf|video)/.test(m.text) && Math.abs(Date.now() - Date.parse(m.at)) < 30 * 60_000);
-    if (!echo && !/fiyat[-_ ]?listesi/i.test(text0)) {
+    if (!echo && !/fiyat[-_ ]?listesi/i.test(text0) && !isAiOff(await readAutomation())) {
       const sum = await describeWaMedia(waId, media, fromPhone).catch(() => null);
       if (sum) text = `${text0} — İÇERİK: ${sum}`.slice(0, 4000);
     }
