@@ -56,7 +56,7 @@ export default function Page() {
         {
           h2: "REDMEDYA paketleri ve fiyatları",
           body: [
-            `${P1.name} ${P1.subtitle} — ${tl(P1.price)}: poz sınırsız düğün günü fotoğrafı, sinematik düğün klibi, çekilen tüm karelerin teslimi, anlaşmalı plato kampanyayla ücretsiz.`,
+            `${P1.name} ${P1.subtitle} — ${tl(P1.price)}: poz sınırsız düğün günü fotoğrafı, sinematik düğün klibi, çekilen tüm karelerin teslimi.`,
             `${P2.name} ${P2.subtitle} — ${tl(P2.price)}: Paket 1'e ek olarak 30×60 lüks büyük albüm ve 2 aile albümü. En çok tercih edilen paket.`,
             `${P3.name} ${P3.subtitle} — ${tl(P3.price)}: Paket 2'ye ek olarak gelin alma klibi, salon girişi & ilk dans klibi ve dış çekimde hediye drone.`,
           ],
@@ -69,7 +69,7 @@ export default function Page() {
             `Salon Full Sinematik (girişten after party'ye): ${tl(PRICING.ADDON_SALON_FULL)}`,
             `Drone: ${tl(PRICING.ADDON_DRONE)} · Omuz kamera: ${tl(PRICING.ADDON_OMUZ)} (etkinlik başına)`,
             `Kına, nişan veya nikah fotoğraf çekimi: ${tl(PRICING.ADDON_FOTO_EKEVENT)}`,
-            `Kendi dış çekim mekânınızı ayarlarsanız: ${tl(PRICING.OWN_VENUE_DISCOUNT)} indirim`,
+            `Plato seçerseniz giriş ücreti platoya ödenir; açık alanda mekân ücreti yoktur`,
           ],
         },
         {
@@ -92,7 +92,7 @@ export default function Page() {
         },
         {
           q: "Dış çekim plato ücreti ayrıca ödenir mi?",
-          a: "Fotoğrafçıya göre değişir. REDMEDYA'da anlaşmalı platolar kampanya süresince ücretsizdir; kendi mekânınızı ayarlarsanız paketten indirim uygulanır.",
+          a: "Fotoğrafçıya göre değişir. REDMEDYA'da çekim yerini siz seçersiniz: plato tercih ederseniz giriş ücretini platoya siz ödersiniz, açık alanda mekân ücreti yoktur. Plato ücreti paket fiyatına dahil değildir.",
         },
         {
           q: "Fiyat teklifi nasıl alınır?",

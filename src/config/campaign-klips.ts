@@ -1,4 +1,4 @@
-/** Özel kampanya klipleri — liste 5.000₺, kampanya butonu 3.500₺, paket %20’sine dahil değil */
+/** Özel kampanya klipleri — liste 5.000₺, kampanya butonu 4.000₺, paket %20’sine dahil değil */
 export const KLIP_GELIN_ALMA_ID = "klip-gelin-alma";
 export const KLIP_SALON_GIRIS_ID = "klip-salon-giris";
 export const KLIP_KUAFOR_HAZIRLIK_ID = "klip-kuafor-hazirlik";
@@ -12,7 +12,7 @@ export const CAMPAIGN_KLIP_IDS = [
 export type CampaignKlipId = (typeof CAMPAIGN_KLIP_IDS)[number];
 
 export const CAMPAIGN_KLIP_LIST_PRICE = 5000;
-export const CAMPAIGN_KLIP_PRICE = 3500;
+export const CAMPAIGN_KLIP_PRICE = 4000;
 export const CAMPAIGN_KLIP_SAVINGS = CAMPAIGN_KLIP_LIST_PRICE - CAMPAIGN_KLIP_PRICE;
 
 export function isCampaignKlipId(id: string): id is CampaignKlipId {

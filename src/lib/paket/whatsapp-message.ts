@@ -30,10 +30,10 @@ export function buildWizardWhatsAppMessage(state: PackageBuilderState): string {
   if (!state.plato) {
     lines.push(`🏛 Plato: ${COPY.step1.deferPlatoLabel.toLowerCase()}`);
   } else if (ownVenue) {
-    lines.push("🏛 Mekân: Çift ayarlayacak (−₺2.000 indirim uygulandı)");
+    lines.push("🏛 Mekân: Açık alan / kendim ayarlayacağım");
   } else {
     const plato = getPlato(state.plato);
-    lines.push(`🏛 Plato: ${plato.name} (kampanya — ücretsiz)`);
+    lines.push(`🏛 Plato: ${plato.name}`);
   }
 
   // P3 hediye drone

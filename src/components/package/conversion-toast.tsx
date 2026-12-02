@@ -37,7 +37,7 @@ export function ConversionToast() {
         detail?.name ||
         "Kampanya klip";
       setMessage(
-        `${label} eklendi (3.500₺) — soldaki hizmetlerde seçili görünüyor`
+        `${label} eklendi (4.000₺) — soldaki hizmetlerde seçili görünüyor`
       );
     };
     window.addEventListener("redmedya-campaign-klip-added", onKlipAdded);

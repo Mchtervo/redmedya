@@ -3,7 +3,7 @@ import { PACKAGES } from "@/config/pricing";
 
 /**
  * Paket fiyatları için Service + Offer yapısal verisi.
- * Gerçek satış fiyatları (₺11.000 / ₺15.000 / ₺22.000) → arama sonucunda
+ * Gerçek satış fiyatları (₺9.000 / ₺14.000 / ₺22.000) → arama sonucunda
  * fiyat görünebilir. "düğün paketleri fiyatları" gibi ticari sorgular için.
  */
 export function OfferJsonLd() {

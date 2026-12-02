@@ -48,7 +48,7 @@ function hasAnyFotoVideo(
   return hasFoto && hasVideo;
 }
 
-/** Foto + video (veya sinematik klip) birlikte — kampanya 3.500₺ */
+/** Foto + video (veya sinematik klip) birlikte — kampanya 4.000₺ */
 export function qualifiesForKlipCampaign(
   services: ServiceItem[],
   selectedIds: string[],

@@ -9,11 +9,11 @@ export type FaqItem = { q: string; a: string };
 export const GENERAL_FAQ: FaqItem[] = [
   {
     q: "Ankara'da düğün fotoğrafçısı fiyatları ne kadar?",
-    a: "Paketlerimiz ₺11.000'den başlar (Paket 1 — Sinematik). Albümlü Paket 2 ₺15.000, drone hediyeli Full Prodüksiyon Paket 3 ₺22.000'dur. Paket oluşturucudan seçim yaparak toplam fiyatı ve kazancınızı anında görür, WhatsApp'tan teklif alırsınız.",
+    a: "Paketlerimiz ₺9.000'den başlar (Paket 1 — Sinematik: fotoğraf + klip). Albümlü Paket 2 ₺14.000, drone hediyeli Full Prodüksiyon Paket 3 ₺22.000'dir. Bunlar 31 Aralık'a kadar geçerli 2027 kampanya fiyatlarıdır. Paket oluşturucudan seçim yaparak toplam fiyatı ve kazancınızı anında görür, WhatsApp'tan teklif alırsınız.",
   },
   {
     q: "Dış çekim için plato veya mekân ücreti ödeyecek miyim?",
-    a: "Kampanya süresince anlaşmalı platolarımız (No25, Anka ve diğerleri) tamamen ücretsizdir; ücret pakete dahildir. Kendi mekânınızı ayarlamak isterseniz paketten ₺2.000 indirim uygulanır.",
+    a: "Çekim yerini siz seçersiniz. Park, göl kenarı gibi açık alanlarda ücret yoktur. Plato tercih ederseniz (çiftlerimizin sık seçtiği: No25, Anka ve benzeri) giriş ücretini doğrudan platoya siz ödersiniz; anlaşmalı platomuz yoktur ve plato ücreti paket fiyatına dahil değildir.",
   },
   {
     q: "Çekilen tüm fotoğraflar teslim ediliyor mu, poz sınırı var mı?",
@@ -45,11 +45,11 @@ export const GENERAL_FAQ: FaqItem[] = [
 export const FIYAT_FAQ: FaqItem[] = [
   {
     q: "Ankara düğün fotoğrafçısı paket fiyatları ne kadar?",
-    a: "Paket 1 (Sinematik) ₺11.000, Paket 2 (Sinematik + Albüm) ₺15.000, Paket 3 (Full Prodüksiyon, drone hediye) ₺22.000. Kesin tutarı paket oluşturucuda anlık görürsünüz.",
+    a: "Paket 1 (Sinematik: fotoğraf + klip) ₺9.000, Paket 2 (Sinematik + Albüm) ₺14.000, Paket 3 (Full Prodüksiyon, drone hediye) ₺22.000. Kesin tutarı paket oluşturucuda anlık görürsünüz.",
   },
   {
     q: "Fiyata neler dahil?",
-    a: "Poz sınırsız düğün günü fotoğraf çekimi, sinematik düğün klibi, tüm karelerin teslimi ve anlaşmalı plato ücretsiz. Paket 2 ve 3'te büyük albüm + aile albümleri, Paket 3'te ayrıca gelin alma & salon girişi klipleri ve hediye drone bulunur.",
+    a: "Poz sınırsız düğün günü fotoğraf çekimi, sinematik düğün klibi, tüm karelerin teslimi. Paket 2 ve 3'te büyük albüm + aile albümleri, Paket 3'te ayrıca gelin alma & salon girişi klipleri ve hediye drone bulunur.",
   },
   {
     q: "Albüm seçenekleri neler?",
@@ -61,7 +61,7 @@ export const FIYAT_FAQ: FaqItem[] = [
   },
   {
     q: "Kendi dış çekim mekânımı ayarlarsam ne olur?",
-    a: "Kendi mekânınızı ayarlarsanız paket fiyatından ₺2.000 indirim uygulanır; mekân ücreti ve organizasyonu size ait olur.",
+    a: "Dilediğiniz yerde çekim yaparız: park, göl kenarı, tarihi mekân ya da seçtiğiniz bir plato. Açık alanda mekân ücreti yoktur; plato seçerseniz giriş ücreti platoya ödenir. Paket fiyatı her durumda aynıdır.",
   },
 ];
 
@@ -69,7 +69,7 @@ export const FIYAT_FAQ: FaqItem[] = [
 export const DISCEKIM_FAQ: FaqItem[] = [
   {
     q: "Ankara'da dış çekim nerede yapılıyor?",
-    a: "Anlaşmalı platolarımızda (No25 Plato, Anka Plato ve diğer stüdyo platoları) veya açık mekânlarda çekim yapıyoruz. Kampanya süresince anlaşmalı plato kullanımı ücretsizdir.",
+    a: "Ankara ve ilçelerinde, sizin seçtiğiniz yerde: platolarda (No25 Plato, Anka Plato gibi) veya park, göl kenarı gibi açık mekânlarda. Plato seçerseniz giriş ücreti platoya ödenir.",
   },
   {
     q: "Plato çekimi nedir?",

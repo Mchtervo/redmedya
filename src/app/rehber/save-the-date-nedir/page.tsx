@@ -70,7 +70,7 @@ export default function Page() {
         {
           h2: "Ankara'da save the date çekimi",
           body: [
-            `REDMEDYA save the date ve nişan dış çekimlerini plato veya açık mekânda yapar. Anlaşmalı platolarımız kampanya süresince ücretsizdir. Ek etkinlik fotoğraf çekimi ${tl(
+            `REDMEDYA save the date ve nişan dış çekimlerini plato veya açık mekânda yapar. Plato tercih ederseniz giriş ücreti platoya ödenir. Ek etkinlik fotoğraf çekimi ${tl(
               PRICING.ADDON_FOTO_EKEVENT
             )}; video ve drone isteğe göre eklenir ve düğün paketinizle aynı teklifte birleşir.`,
           ],

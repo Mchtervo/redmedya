@@ -38,8 +38,8 @@ function buildCartSummary(state: PackageBuilderState) {
     } else {
       lineSummary.push(
         state.plato === "own"
-          ? "Mekân: Çift ayarlayacak (−₺2.000)"
-          : `Plato: ${getPlato(state.plato).name} (ücretsiz)`
+          ? "Mekân: Açık alan / çift ayarlayacak"
+          : `Plato: ${getPlato(state.plato).name} (giriş ücreti çiftten)`
       );
     }
   }

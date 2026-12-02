@@ -33,7 +33,7 @@ export default function HakkimizdaPage() {
         {
           h2: "Ne yapıyoruz?",
           body: [
-            "Düğün gününüzü sabah hazırlığından gecenin son dansına kadar fotoğraf ve sinematik videoyla anlatıyoruz. Dış çekimi anlaşmalı platolarımızda ya da açık mekânda yapıyor; gelin alma, nikah ve salon için ayrı sinematik klipler hazırlıyoruz. İsteyen çiftler için drone, omuz kamera, düğün albümü ve canvas baskı da sunuyoruz.",
+            "Düğün gününüzü sabah hazırlığından gecenin son dansına kadar fotoğraf ve sinematik videoyla anlatıyoruz. Dış çekimi sizin seçtiğiniz platoda ya da açık mekânda yapıyor; gelin alma, nikah ve salon için ayrı sinematik klipler hazırlıyoruz. İsteyen çiftler için drone, omuz kamera, düğün albümü ve canvas baskı da sunuyoruz.",
           ],
         },
         {

@@ -136,7 +136,7 @@ type PackageState = {
   coupons: CouponConfig[];
   campaign: CampaignConfig;
   selectedIds: string[];
-  /** Kampanya butonu ile 3.500₺ eklenen klip hizmetleri */
+  /** Kampanya butonu ile 4.000₺ eklenen klip hizmetleri */
   campaignPricedIds: string[];
   serviceQuantities: Record<string, number>;
   servicePages: Record<string, number>;

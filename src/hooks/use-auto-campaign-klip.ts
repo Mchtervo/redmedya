@@ -5,7 +5,7 @@ import { CAMPAIGN_KLIP_IDS, isCampaignKlipId } from "@/config/campaign-klips";
 import { qualifiesForKlipCampaign } from "@/lib/package-campaign-klips";
 import { usePackageStore } from "@/stores/package-store";
 
-/** Foto+video koşulu sağlanınca seçili klipleri otomatik 3.500₺ yapar */
+/** Foto+video koşulu sağlanınca seçili klipleri otomatik 4.000₺ yapar */
 export function useAutoCampaignKlip() {
   const services = usePackageStore((s) => s.services);
   const selectedIds = usePackageStore((s) => s.selectedIds);

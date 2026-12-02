@@ -64,7 +64,7 @@ export default function Page() {
         {
           h2: "REDMEDYA bu soruları nasıl cevaplıyor?",
           body: [
-            "Fotoğrafta poz sınırı yoktur ve çekilen tüm kareler teslim edilir. Her pakette sinematik düğün klibi vardır; omuz kamera ayrıca eklenebilir. Anlaşmalı platolarımız kampanya süresince ücretsizdir. Paket oluşturucuda her kalemin fiyatı ve toplam tutar açıkça görünür; tarihiniz küçük bir depozito ile kilitlenir. Galerimizde gerçek düğünlerimizden örnekleri inceleyebilirsiniz.",
+            "Fotoğrafta poz sınırı yoktur ve çekilen tüm kareler teslim edilir. Her pakette sinematik düğün klibi vardır; omuz kamera ayrıca eklenebilir. Çekim yerini siz seçersiniz; plato ücreti paket fiyatına dahil değildir. Paket oluşturucuda her kalemin fiyatı ve toplam tutar açıkça görünür; tarihiniz küçük bir depozito ile kilitlenir. Galerimizde gerçek düğünlerimizden örnekleri inceleyebilirsiniz.",
           ],
         },
       ]}

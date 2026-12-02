@@ -9,7 +9,7 @@ export type CaseStudy = {
   subtotal?: number;
   /** Paket %20 indirimi tutarı */
   packageDiscount?: number;
-  /** Kampanya klip tasarrufu (5.000→3.500 vb.) */
+  /** Kampanya klip tasarrufu (5.000→4.000 vb.) */
   campaignSavings?: number;
   /** Hediye drone vb. */
   giftSavings?: number;

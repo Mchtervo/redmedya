@@ -6,7 +6,7 @@ import { CAMPAIGN } from "@/config/pricing";
  */
 export const COPY = {
   // Üst kampanya bandı
-  campaignBanner: `🎁 Kısa süreliğine: plato ÜCRETSİZ + P3'te drone HEDİYE — ${CAMPAIGN.deadlineLabel}'a kadar`,
+  campaignBanner: `🎁 2027 kampanya fiyatları — %40 zam gelmeden · P3'te drone HEDİYE — ${CAMPAIGN.deadlineLabel}'a kadar`,
 
   header: {
     eyebrow: "Paket oluşturucu · 3 adım",
@@ -24,23 +24,23 @@ export const COPY = {
   step1: {
     packagesHeading: "Paketini seç",
     topLine:
-      "3 pakete de anlaşmalı plato ÜCRETSİZ — fiyatı görmek 60 saniye, kimse sizi aramaz.",
+      "Fiyatı görmek 60 saniye, kimse sizi aramaz — her ay bu kampanya fiyatından sadece 10 çift alıyoruz.",
     deferPlatoLabel: "Sonra karar vereceğim",
-    ownVenueDiscountLabel: "−₺2.000 indirim",
-    freeLabel: "ÜCRETSİZ",
-    // "Plato ücreti yok" aciliyet kartı (sahte geri sayım YOK)
+    ownVenueDiscountLabel: "Yer sizden",
+    freeLabel: "Giriş ücreti platoya",
+    // Kampanya aciliyet kartı (sahte geri sayım YOK)
     urgency: {
       badge: "KISA SÜRELİ KAMPANYA",
-      title: "Plato ücreti YOK 🎁",
-      body: "Anlaşmalı platolarımız şu an tamamen ÜCRETSİZ. Kontenjan sınırlı, hafta sonları hızla doluyor — tarihinizi kaçırmayın.",
+      title: "%40 zam gelmeden 🎁",
+      body: "2027 kampanya fiyatları 31 Aralık'a kadar geçerli. Her ay bu kampanya fiyatından sadece 10 çift alıyoruz; hafta sonları hızla doluyor — tarihinizi kaçırmayın.",
       cta: "⚡ Hemen paketini seç, tarihini kap",
     },
-    platoHeading: "Dış çekim mekânınız — kampanyayla ÜCRETSİZ 🎁",
+    platoHeading: "Dış çekim yeriniz — seçim sizin",
     platoSubtitle:
-      "Şimdi seçmek zorunda değilsiniz. Seçmezseniz “sonra karar vereceğim” olarak geçer. Anlaşmalı platolar ÜCRETSİZ.",
+      "Şimdi seçmek zorunda değilsiniz. Çiftlerimizin en çok tercih ettiği platolar aşağıda; plato seçerseniz giriş ücretini platoya siz ödersiniz, açık alanda ücret yok.",
     droneRibbon: "🚁 DRONE HEDİYE",
-    venueDiscountLine: "Mekân indirimi −₺2.000",
-    giftPlatoLine: "Anlaşmalı plato hediye 🎁",
+    venueDiscountLine: "Çekim yeri sizden",
+    giftPlatoLine: "Çekim yeri seçimi size ait",
   },
 
   step2: {
@@ -52,7 +52,7 @@ export const COPY = {
     giftLabel: "Hediye 🎁",
     lockedHint: "Paketin çekirdeği — çıkarılamaz",
     salonFullConflict:
-      "Full Sinematik zaten girişi ve ilk dansı kapsıyor — öncekini kaldırdık, ₺3.500 düşüldü.",
+      "Full Sinematik zaten girişi ve ilk dansı kapsıyor — öncekini kaldırdık, ₺4.000 düşüldü.",
     campaignSheet: {
       eyebrow: "🔥 SADECE ŞU AN — PAKET OLUŞTURANLARA ÖZEL",
       title: "Düğününün en çok izlenen anları",
@@ -67,9 +67,9 @@ export const COPY = {
         name: "Salon Girişi & İlk Dans",
         desc: "Görkemli giriş ve ilk dansın sinematik klibi",
       },
-      saveEach: "₺1.500 tasarruf",
+      saveEach: "₺1.000 tasarruf",
       addBoth: "İkisini birden ekle",
-      addBothSave: "₺3.000 tasarruf",
+      addBothSave: "₺2.000 tasarruf",
       dismiss: "Şimdilik geç, sonra karar veririm",
     },
   },
@@ -99,7 +99,7 @@ export const COPY = {
     },
     lastChance: {
       title: "✋ Emin misiniz?",
-      body: "Gelin alma ve ilk dans, düğününüzün en çok izlenen anları olur. Bu kliplere kampanyalı ₺3.500 fiyatı sadece şimdi geçerli — sonradan eklemek isterseniz ₺5.000 olacak.",
+      body: "Gelin alma ve ilk dans, düğününüzün en çok izlenen anları olur. Bu kliplere kampanyalı ₺4.000 fiyatı sadece şimdi geçerli — sonradan eklemek isterseniz ₺5.000 olacak.",
       addOne: (amount: string) => `🎬 Ekle ve devam et (+${amount})`,
       addBoth: (amount: string) => `İkisini de ekle (+${amount})`,
       skip: "Eklemeden devam et",

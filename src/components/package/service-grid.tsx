@@ -196,7 +196,7 @@ function KlipOption({
     >
       {campaignEligible && !active && (
         <span className="absolute top-3 right-3 rounded-full bg-emerald-500 px-3 py-1 text-[9px] font-bold tracking-[0.15em] text-rm-black uppercase shadow-[0_4px_15px_rgba(52,211,153,0.4)]">
-          Foto + video → 3.500₺
+          Foto + video → 4.000₺
         </span>
       )}
 

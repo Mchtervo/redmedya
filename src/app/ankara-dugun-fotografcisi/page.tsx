@@ -12,7 +12,7 @@ import { GENERAL_FAQ } from "@/config/faq";
 export const metadata: Metadata = {
   title: "Ankara Düğün Fotoğrafçısı",
   description:
-    "Ankara düğün fotoğrafçısı REDMEDYA — dış çekim, gelin alma, salon sinematik klip, drone ve canlı paket fiyatı. Paketler ₺11.000'den, anlaşmalı plato ücretsiz.",
+    "Ankara düğün fotoğrafçısı REDMEDYA — dış çekim, gelin alma, salon sinematik klip, drone ve canlı paket fiyatı. Paketler ₺9.000'den, 2027 kampanya fiyatı.",
   keywords: [...ANKARA_SEO_KEYWORDS],
   alternates: { canonical: `${siteConfig.url}/ankara-dugun-fotografcisi` },
   openGraph: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/ankara-dugun-fotografcisi`,
     title: "Ankara Düğün Fotoğrafçısı | REDMEDYA.CO",
     description:
-      "Dış çekim, gelin alma, salon klibi ve drone. Paketler ₺11.000'den, plato ücretsiz.",
+      "Dış çekim, gelin alma, salon klibi ve drone. Paketler ₺9.000'den, 2027 kampanya fiyatı.",
     images: ["/logo-redmedya.png"],
   },
 };
@@ -44,9 +44,9 @@ export default function AnkaraDugunFotografcisiPage() {
             fiyatı anında görün, WhatsApp ile teklif alın.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm text-rm-gray-300 sm:mt-8 sm:space-y-3 sm:text-base">
-            <li>· Üç net paket: ₺11.000, ₺15.000 ve ₺22.000 (canlı hesap)</li>
+            <li>· Üç net paket: ₺9.000, ₺14.000 ve ₺22.000 (canlı hesap)</li>
             <li>· Sinematik salon klibi + kampanyalı gelin alma klipleri</li>
-            <li>· Anlaşmalı plato kampanyayla ÜCRETSİZ</li>
+            <li>· Çekim yerini siz seçersiniz: plato ya da açık alan</li>
             <li>· Full Prodüksiyon pakette dış çekim drone HEDİYE</li>
             <li>· Poz sınırsız çekim, tüm kareler teslim</li>
           </ul>

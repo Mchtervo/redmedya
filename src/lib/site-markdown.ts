@@ -29,7 +29,7 @@ export function buildSiteMarkdown(): string {
 - Instagram: ${siteConfig.instagram}
 - Düğün.com profili: ${siteConfig.dugun}
 - Çalışma saatleri: Her gün 09:00–21:00
-- Öne çıkanlar: poz sınırı olmayan çekim, çekilen tüm karelerin teslimi, sinematik klip, anlaşmalı platoda çekim kampanyayla ücretsiz
+- Öne çıkanlar: poz sınırı olmayan çekim, çekilen tüm karelerin teslimi, sinematik klip, çekim yeri seçimi çifte ait (plato ya da açık alan)
 - Rezervasyon: ${u}/paket-olustur adresinde paket seçilir, teklif WhatsApp ile gönderilir; küçük bir depozito ile tarih kesinleşir
 
 ## Paketler ve fiyatlar

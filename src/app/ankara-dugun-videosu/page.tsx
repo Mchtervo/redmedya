@@ -54,7 +54,7 @@ export default function AnkaraDugunVideosuPage() {
             "Her etkinlik için ayrı bir sinematik klip seçebilirsiniz; böylece sadece ihtiyacınız olan bölüme ödeme yaparsınız.",
           ],
           list: [
-            "Dış çekim — plato veya açık mekânda çift çekimi (anlaşmalı plato kampanyayla ücretsiz)",
+            "Dış çekim — plato veya açık mekânda çift çekimi (yeri siz seçersiniz)",
             "Gelin alma — hazırlık, kapı önü, aile vedası ve konvoy",
             "Salon girişi ve ilk dans — en çok izlenen 'giriş' anı",
             "Salon Full Sinematik — giriş, ilk dans, pasta kesimi, oyunlar ve after party",
@@ -89,7 +89,7 @@ export default function AnkaraDugunVideosuPage() {
         {
           h2: "Neden REDMEDYA?",
           body: [
-            "Fiyatlarımızı saklamıyoruz: paket oluşturucuda her kalemin fiyatını ve toplam kazancınızı görürsünüz. Fotoğrafta poz sınırı yoktur, çekilen tüm kareler teslim edilir. Anlaşmalı platolarımızda (No25, Anka ve diğerleri) dış çekim kampanya süresince ücretsizdir. Galerimizde gerçek düğünlerimizden örnekleri inceleyebilirsiniz.",
+            "Fiyatlarımızı saklamıyoruz: paket oluşturucuda her kalemin fiyatını ve toplam kazancınızı görürsünüz. Fotoğrafta poz sınırı yoktur, çekilen tüm kareler teslim edilir. Dış çekim yerini siz seçersiniz; plato tercih ederseniz giriş ücreti platoya ödenir. Galerimizde gerçek düğünlerimizden örnekleri inceleyebilirsiniz.",
           ],
         },
       ]}

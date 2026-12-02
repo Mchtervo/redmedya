@@ -35,7 +35,7 @@ export function getPackageAdvisorMessage(
   }
 
   if (hasDisFoto && hasDisVideo && hasAlbum && !hasGelinKlip) {
-    return "Dış çekim paketiniz tamam — sırada en çok eklenen: gelin alma merasimi klip (kampanyayla 3.500₺).";
+    return "Dış çekim paketiniz tamam — sırada en çok eklenen: gelin alma merasimi klip (kampanyayla 4.000₺).";
   }
 
   if (hasGelinKlip && !hasSalonKlip) {

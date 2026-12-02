@@ -122,7 +122,7 @@ export function CoupleCaseStudies() {
             Paketlerini nasıl oluşturdular?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-sm text-rm-gray-400">
-            Güncel paket fiyatlarımızla aynı mantık — kampanya klipler 3.500₺, paket
+            Güncel paket fiyatlarımızla aynı mantık — kampanya klipler 4.000₺, paket
             indirimi kampanya dışı hizmetlerde.
           </p>
         </SectionReveal>

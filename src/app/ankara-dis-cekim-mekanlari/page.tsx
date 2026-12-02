@@ -26,12 +26,12 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/ankara-dis-cekim-mekanlari`,
     title: "Ankara Dış Çekim Mekanları & Platoları | REDMEDYA.CO",
     description:
-      "Anlaşmalı platolarımızda dış çekim kampanyayla ücretsiz. No25, Anka ve daha fazlası.",
+      "Dış çekim yerini siz seçersiniz: çiftlerimizin tercih ettiği platolar ve açık alanlar.",
     images: ["/logo-redmedya.png"],
   },
 };
 
-const agreedPlatos = PLATO_OPTIONS.filter((p) => p.free);
+const agreedPlatos = PLATO_OPTIONS.filter((p) => p.id !== "own");
 
 export default function AnkaraDisCekimMekanlariPage() {
   return (
@@ -46,10 +46,10 @@ export default function AnkaraDisCekimMekanlariPage() {
             Ankara dış çekim mekanları & platoları
           </h1>
           <p className="mt-5 text-base leading-relaxed text-rm-gray-400 sm:mt-6 sm:text-lg">
-            Dış çekimlerimizi anlaşmalı stüdyo platolarımızda veya açık mekânlarda yapıyoruz.
+            Dış çekimlerimizi sizin seçtiğiniz platoda veya açık mekânda yapıyoruz.
             Plato, ışığı ve dekoru kontrol edilebilen kapalı çekim stüdyosudur; hava
-            koşullarından bağımsız, her mevsim sinematik kalite sağlar. Kampanya süresince
-            anlaşmalı plato kullanımı <span className="text-rm-champagne">ücretsizdir</span>.
+            koşullarından bağımsız, her mevsim sinematik kalite sağlar. Aşağıdakiler çiftlerimizin
+            en çok tercih ettiği platolardır; giriş ücreti <span className="text-rm-champagne">doğrudan platoya</span> ödenir.
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -60,7 +60,7 @@ export default function AnkaraDisCekimMekanlariPage() {
               >
                 <p className="font-medium text-rm-off-white">{p.name}</p>
                 <p className="mt-1 text-xs font-semibold text-emerald-400">
-                  Kampanyayla ücretsiz
+                  Giriş ücreti platoya ödenir
                 </p>
               </div>
             ))}
@@ -71,8 +71,8 @@ export default function AnkaraDisCekimMekanlariPage() {
               Kendi mekânınızda çekim
             </p>
             <p className="mt-2 text-sm leading-relaxed text-rm-gray-400">
-              Dilerseniz kendi belirlediğiniz açık mekânda da çekim yapıyoruz; bu durumda
-              paketten ₺2.000 indirim uygulanır, mekân organizasyonu size ait olur.
+              Dilerseniz park, göl kenarı ya da kendi belirlediğiniz başka bir açık mekânda da
+              çekim yapıyoruz; açık alanda mekân ücreti yoktur.
             </p>
           </div>
 

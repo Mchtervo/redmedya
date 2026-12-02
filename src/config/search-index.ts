@@ -83,7 +83,7 @@ export const searchIndex: SearchEntry[] = [
   {
     id: "kampanya-klip",
     title: "Kampanya klipler",
-    description: "Gelin alma & salon giriş — 3.500₺",
+    description: "Gelin alma & salon giriş — 4.000₺",
     href: "/paket-olustur",
     group: "Paket & fiyat",
     keywords: ["kampanya", "gelin alma", "ilk dans", "salon giriş"],

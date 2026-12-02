@@ -71,19 +71,19 @@ export function calculateTotal(state: PackageBuilderState): TotalResult {
 
   let total = pkg.price;
 
-  // 2a) Plato — özet kartında görünsün (TUTAR gösterilmez, sadece "ÜCRETSİZ")
-  if (state.plato && !ownVenue) {
+  // 2a) Çekim yeri — özet kartında görünsün (pakete dahil bir bedel değil; plato giriş ücretini çift platoya öder)
+  if (state.plato) {
     lineItems.push({
       key: "plato",
       label: `🏛 ${getPlato(state.plato).name}`,
       amount: 0,
       kind: "plato",
-      rightLabel: "ÜCRETSİZ",
+      rightLabel: ownVenue ? "Yer sizden" : "Giriş ücreti platoya",
     });
   }
 
-  // 2b) Kendi mekânı → −₺2.000 (plato hediyesi yerine mekân indirimi)
-  if (ownVenue) {
+  // 2b) Mekân indirimi (şu an 0 → satır çıkmaz)
+  if (ownVenue && PRICING.OWN_VENUE_DISCOUNT > 0) {
     lineItems.push({
       key: "venue-discount",
       label: "🏛 Kendi mekânınız",

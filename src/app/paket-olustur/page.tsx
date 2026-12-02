@@ -10,7 +10,7 @@ import { HOME_HERO_WEBP } from "@/config/hero";
 export const metadata: Metadata = {
   title: "Düğün Paketi Oluştur — Canlı Fiyat",
   description:
-    "3 adımda kendi düğün paketinizi kurun: Paket 1 ₺11.000, Paket 2 ₺15.000, Paket 3 (drone hediye) ₺22.000. Plato ücretsiz kampanyası, canlı fiyat ve WhatsApp ile tek tıkla rezervasyon.",
+    "3 adımda kendi düğün paketinizi kurun: Paket 1 ₺9.000, Paket 2 ₺14.000, Paket 3 (drone hediye) ₺22.000. 2027 kampanya fiyatı, canlı fiyat ve WhatsApp ile tek tıkla rezervasyon.",
   keywords: ["düğün paketi oluştur", "düğün paketleri fiyatları", ...ANKARA_SEO_KEYWORDS],
   alternates: { canonical: `${siteConfig.url}/paket-olustur` },
   openGraph: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/paket-olustur`,
     title: "Düğün Paketi Oluştur — Canlı Fiyat | REDMEDYA.CO",
     description:
-      "Paketini seç, güçlendir, tarihini kilitle. Plato ücretsiz, Paket 3'te drone hediye.",
+      "Paketini seç, güçlendir, tarihini kilitle. 2027 kampanya fiyatı, Paket 3'te drone hediye.",
     images: ["/logo-redmedya.png"],
   },
 };

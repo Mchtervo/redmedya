@@ -23,10 +23,10 @@ export function getDefaultSiteSettings(): SiteSettings {
       {
         id: "cs-1",
         couple: "Ayşe & Mehmet",
-        total: 22000,
+        total: 22500,
         subtotal: 26750,
         packageDiscount: 4750,
-        campaignSavings: 2000,
+        campaignSavings: 1000,
         giftSavings: 4000,
         location: "Ankara",
         items: [
@@ -34,11 +34,11 @@ export function getDefaultSiteSettings(): SiteSettings {
           "Dış çekim video klip — 5.000₺",
           "Büyük albüm (10 yaprak 20 sayfa) — 3.750₺",
           "Dış çekim drone — hediye (4.000₺ değerinde)",
-          "Gelin alma klip — 5.000₺ yerine 3.500₺ kampanya",
+          "Gelin alma klip — 5.000₺ yerine 4.000₺ kampanya",
           "Sinematik klip (salon / düğün) — 10.000₺",
         ],
         quote:
-          "Paketi web sitesinden oluşturduk; WhatsApp’tan aynı gün teklif aldık. Kampanya klipte 2.000₺, drone hediyede 4.000₺ kazandık.",
+          "Paketi web sitesinden oluşturduk; WhatsApp’tan aynı gün teklif aldık. Kampanya klipte 1.000₺, drone hediyede 4.000₺ kazandık.",
         isActive: true,
       },
       {
@@ -46,16 +46,16 @@ export function getDefaultSiteSettings(): SiteSettings {
         couple: "Zeynep & Can",
         total: 20200,
         subtotal: 24500,
-        packageDiscount: 4300,
-        campaignSavings: 2000,
+        packageDiscount: 3300,
+        campaignSavings: 1000,
         giftSavings: 0,
         location: "Ankara · Sincan",
         items: [
           "Kuaför & hazırlık video klip — 5.000₺",
           "Gelin alma fotoğraf — 5.000₺",
           "Gelin alma video klip — 5.000₺",
-          "Salon giriş & ilk dans klip — 5.000₺ yerine 3.500₺ kampanya",
-          "Omuz kamera — salon — 6.500₺",
+          "Salon giriş & ilk dans klip — 5.000₺ yerine 4.000₺ kampanya",
+          "Omuz kamera — salon — 6.000₺",
         ],
         quote:
           "Salon giriş klip kampanyayla eklendi; omuz kamera ile gece boyu hiçbir an kaçmadı.",

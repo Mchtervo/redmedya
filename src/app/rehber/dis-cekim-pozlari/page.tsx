@@ -68,9 +68,7 @@ export default function Page() {
         {
           h2: "Plato mu, açık mekân mı?",
           body: [
-            `Plato, dekorlu ve ışığı kontrol edilebilen kapalı çekim alanıdır; hava koşullarından bağımsız, her mevsim tutarlı sonuç verir. Açık mekân ise doğal ışık ve manzara sunar ama hava ve saat planlaması ister. REDMEDYA'nın anlaşmalı platoları (No25, Anka ve diğerleri) kampanya süresince ücretsizdir; kendi mekânınızı ayarlarsanız paketten ${tl(
-              PRICING.OWN_VENUE_DISCOUNT
-            )} indirim uygulanır.`,
+            `Plato, dekorlu ve ışığı kontrol edilebilen kapalı çekim alanıdır; hava koşullarından bağımsız, her mevsim tutarlı sonuç verir. Açık mekân ise doğal ışık ve manzara sunar ama hava ve saat planlaması ister. Yer seçimi size aittir: plato tercih ederseniz (No25, Anka gibi) giriş ücreti platoya ödenir, açık alanda mekân ücreti yoktur.`,
           ],
         },
         {
@@ -103,7 +101,7 @@ export default function Page() {
         },
         {
           q: "Ankara'da dış çekim nerede yapılır?",
-          a: "Anlaşmalı platolarda veya açık mekânlarda. REDMEDYA'nın anlaşmalı platoları kampanya süresince ücretsizdir.",
+          a: "Anlaşmalı platolarda veya açık mekânlarda. Yeri siz seçersiniz; plato giriş ücreti platoya ödenir.",
         },
       ]}
     />

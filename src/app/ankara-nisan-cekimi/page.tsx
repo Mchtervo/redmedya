@@ -68,7 +68,7 @@ export default function Page() {
         {
           h2: "Save the date ve nişan dış çekimi",
           body: [
-            "Düğün davetinden önce paylaşmak için save the date ya da nişan dış çekimi yaptırmak isteyen çiftler için çekimi plato veya açık mekânda planlıyoruz. Anlaşmalı platolarımızda (No25, Anka ve diğerleri) kampanya süresince plato kullanımı ücretsizdir.",
+            "Düğün davetinden önce paylaşmak için save the date ya da nişan dış çekimi yaptırmak isteyen çiftler için çekimi plato veya açık mekânda planlıyoruz. Plato tercih ederseniz (No25, Anka gibi) giriş ücreti platoya ödenir; açık alanda mekân ücreti yoktur.",
           ],
         },
         {
@@ -97,7 +97,7 @@ export default function Page() {
         },
         {
           q: "Save the date çekimi yapıyor musunuz?",
-          a: "Evet. Save the date ve nişan dış çekimi plato veya açık mekânda yapılabilir; anlaşmalı platolar kampanya süresince ücretsizdir.",
+          a: "Evet. Save the date ve nişan dış çekimi plato veya açık mekânda yapılabilir; yer seçimi size aittir.",
         },
       ]}
     />

@@ -1,24 +1,24 @@
 /**
  * PAKET OLUŞTUR V2 — Tek fiyat kaynağı.
  *
- * ⚠️ GİZLİ KURAL: Paket satış fiyatlarının içine PLATO_HIDDEN_FEE (₺3.000) gömülüdür.
- * UI'da HİÇBİR YERDE "plato ücreti" / "+₺3.000" satırı GÖSTERİLMEZ. Plato ya
- * "KAMPANYAYLA ÜCRETSİZ" olarak sunulur ya da kendi mekânını ayarlayana
- * "−₺2.000 indirim" olarak gösterilir. Bu yorumlar koddadır; müşteri arayüzünde asla.
+ * 2027 fiyat listesiyle (public/redmedia-2027-fiyat-listesi.pdf) ve asistanın söylediğiyle AYNI olmalı.
+ * ANLAŞMALI PLATO YOK: çekim yerini çift seçer; plato seçerse giriş ücretini platoya kendisi öder.
+ * Bu yüzden plato bedeli / mekân indirimi 0'dır ve arayüzde "plato ücretsiz" DENMEZ.
  */
 
 export const PRICING = {
-  PLATO_HIDDEN_FEE: 3000, // pakete gömülü, UI'da gösterilmez
-  OWN_VENUE_DISCOUNT: 2000, // "kendim ayarlayacağım" seçene indirim
+  PLATO_HIDDEN_FEE: 0, // anlaşmalı plato yok → pakete gömülü plato bedeli yok
+  OWN_VENUE_DISCOUNT: 0, // mekân indirimi yok (plato ücreti zaten pakette değil)
   UPSELL_KLIP_FULL: 5000, // gelin alma / salon girişi klip normal fiyat
-  UPSELL_KLIP_CAMPAIGN: 3500, // kampanyalı upsell fiyatı
+  UPSELL_KLIP_CAMPAIGN: 4000, // kampanyalı fiyat (pakete eklenince %20 indirim)
   DRONE_GIFT_VALUE: 4000, // P3 hediye drone'un gösterilen değeri (Mücahit: ₺4.000)
   // Mücahit onayı: drone ₺4.000. Hediye değeri (DRONE_GIFT_VALUE) ile addon fiyatı
   // eşit tutuluyor ki sayfada çelişki olmasın.
   ADDON_DRONE: 4000, // etkinlik başına
-  ADDON_OMUZ: 6500, // etkinlik başına
-  ADDON_SALON_FULL: 6000, // Mücahit: indirimli net satış — HER pakette 6.000
-  SALON_FULL_LIST: 8500, // üstü çizili → kazanç 2.500 (8.500 − 6.000)
+  ADDON_OMUZ: 6000, // salon omuz kamera — kampanyalı
+  OMUZ_LIST: 7500, // üstü çizili
+  ADDON_SALON_FULL: 8000, // düğünün başından after'a kadar — kampanyalı
+  SALON_FULL_LIST: 10000, // üstü çizili → kazanç 2.000
   ADDON_FOTO_EKEVENT: 5000, // ek etkinlik fotoğraf (kına/nişan/nikah/salon)
   ADDON_CANVAS_5070: 1000,
   ADDON_CANVAS_70100: 1500,
@@ -34,7 +34,7 @@ export const PRICING = {
   LIST_KLIP: 6500, // kampanyasız sinematik düğün klibi
   LIST_BUYUK_ALBUM: 4500, // kampanyasız büyük albüm (bundle'da 2.500)
   LIST_AILE_ALBUM: 1500, // kampanyasız aile albümü (bundle'da 1.000)
-  LIST_PLATO: 3000, // plato kullanım değeri (çapada sayılır, müşteriye TUTAR gösterilmez)
+  LIST_PLATO: 0, // anlaşmalı plato yok
 } as const;
 
 export type PackageId = 1 | 2 | 3;
@@ -87,25 +87,26 @@ export type PackageDef = {
 const ALBUM_OPTIONS_LINE = "40+ çeşit albüm tasarımı arasından seçim";
 
 // ————————————————————————————— ÇAPA DAYANAĞI —————————————————————————————
-// Üstü çizili "değer toplamı" = kampanyasız paket + hediye kalemler.
-// savings = (değer − satış); LIST_PLATO (₺3.000) kazanca DAHİL ama UI'da
-// "plato ücreti" diye AYRICA yazılmaz — yalnızca "Anlaşmalı plato ÜCRETSİZ".
+// Üstü çizili "değer toplamı" = kampanyasız (normal) fiyat + hediye kalemler.
+// savings = (değer − satış). Plato bu hesapta YOK (anlaşmalı plato yok).
 //
-//  P1: ₺16.750 → 11.000  (indirim 2.750 + hediye 3.000 = kazanç 5.750)
-//  P2: ₺21.750 → 15.000  (indirim 3.750 + hediye 3.000 = kazanç 6.750)
-//  P3: ₺34.500 → 22.000  (indirim 5.500 + drone 4.000 + hediye 3.000 = kazanç 12.500)
-const P1_VALUE = 13750 + PRICING.LIST_PLATO; // 16.750
-const P2_VALUE = 18750 + PRICING.LIST_PLATO; // 21.750
-const P3_VALUE = 31500 + PRICING.LIST_PLATO; // 34.500 (27.500 + drone 4.000 + 3.000)
+//  2027 fiyat listesi (normal → kampanya):
+//  P1 Fotoğraf + klip:            ₺12.600 →  9.000  (kazanç 3.600)
+//  P2 Fotoğraf + klip + albüm:    ₺19.600 → 14.000  (kazanç 5.600)
+//  P3 = P2 + gelin alma klibi (5.000→4.000) + salon girişi klibi (5.000→4.000) + drone hediye (4.000)
+//                                 ₺33.600 → 22.000  (kazanç 11.600)
+const P1_VALUE = 12600;
+const P2_VALUE = 19600;
+const P3_VALUE = 19600 + 5000 + 5000 + 4000; // 33.600
 
 export const PACKAGES: PackageDef[] = [
   {
     id: 1,
     name: "Paket 1",
     subtitle: "Sinematik",
-    valueTotal: P1_VALUE, // 16.750
-    price: 11000,
-    savings: P1_VALUE - 11000, // 5.750
+    valueTotal: P1_VALUE, // 12.600
+    price: 9000,
+    savings: P1_VALUE - 9000, // 3.600
     stripImage: "/images/paket-olustur/paket1-cine.webp",
     stripAlt: "Sinematik düğün çekimi ekipmanı",
     contents: [
@@ -113,7 +114,7 @@ export const PACKAGES: PackageDef[] = [
       { label: "Sinematik düğün klibi", emphasis: "core" },
       { label: "Çekilen TÜM kareler teslim" },
       { label: `${ALBUM_OPTIONS_LINE} (isteğe bağlı ekle)` },
-      { label: "Anlaşmalı plato ÜCRETSİZ", emphasis: "gift" },
+      { label: "Çekim yerini siz seçersiniz (plato ya da açık alan)" },
     ],
     lockedItems: [
       { label: "Düğün günü fotoğraf çekimi (poz sınırı YOK)" },
@@ -126,9 +127,9 @@ export const PACKAGES: PackageDef[] = [
     id: 2,
     name: "Paket 2",
     subtitle: "Sinematik + Albüm",
-    valueTotal: P2_VALUE, // 21.750
-    price: 15000,
-    savings: P2_VALUE - 15000, // 6.750
+    valueTotal: P2_VALUE, // 19.600
+    price: 14000,
+    savings: P2_VALUE - 14000, // 5.600
     featured: true,
     ribbon: "⭐ EN ÇOK TERCİH EDİLEN",
     stripImage: "/images/paket-olustur/album-luxury.webp",
@@ -138,7 +139,7 @@ export const PACKAGES: PackageDef[] = [
       { label: "1 Büyük Albüm (30×60, lüks A kalite)" },
       { label: "2 Aile Albümü" },
       { label: ALBUM_OPTIONS_LINE },
-      { label: "Anlaşmalı plato ÜCRETSİZ", emphasis: "gift" },
+      { label: "Çekim yerini siz seçersiniz (plato ya da açık alan)" },
     ],
     lockedItems: [
       { label: "Düğün günü fotoğraf çekimi (poz sınırı YOK)" },
@@ -154,9 +155,9 @@ export const PACKAGES: PackageDef[] = [
     id: 3,
     name: "Paket 3",
     subtitle: "Full Prodüksiyon",
-    valueTotal: P3_VALUE, // 34.500
+    valueTotal: P3_VALUE, // 33.600
     price: PRICING.PACKAGE_3_PRICE,
-    savings: P3_VALUE - PRICING.PACKAGE_3_PRICE, // 12.500 (5.500 + drone 4.000 + 3.000)
+    savings: P3_VALUE - PRICING.PACKAGE_3_PRICE, // 11.600
     ribbon: "🚁 DRONE HEDİYE",
     stripImage: "/images/paket-olustur/drone-gift.webp",
     stripAlt: "Hediye dış çekim drone çekimi",
@@ -171,7 +172,7 @@ export const PACKAGES: PackageDef[] = [
         )} değerinde kazanç`,
         emphasis: "drone",
       },
-      { label: "Anlaşmalı plato ÜCRETSİZ", emphasis: "gift" },
+      { label: "Çekim yerini siz seçersiniz (plato ya da açık alan)" },
     ],
     lockedItems: [
       { label: "Düğün günü fotoğraf çekimi (poz sınırı YOK)" },
@@ -199,7 +200,7 @@ export type PlatoOption = {
   id: PlatoId;
   name: string;
   icon: string;
-  /** Kampanyayla ücretsiz platolar */
+  /** Eskiden "kampanyayla ücretsiz" idi; artık anlaşmalı plato yok → her zaman false */
   free: boolean;
   note?: string;
   /** thumbnail path (yoksa placeholder) */
@@ -207,15 +208,15 @@ export type PlatoOption = {
 };
 
 export const PLATO_OPTIONS: PlatoOption[] = [
-  { id: "baska", name: "Başka Plato", icon: "🏛", free: true },
-  { id: "no25", name: "No25 Plato", icon: "🏛", free: true },
-  { id: "anka", name: "Anka Plato", icon: "🏛", free: true },
+  { id: "baska", name: "Başka Plato", icon: "🏛", free: false, note: "Giriş ücreti platoya ödenir." },
+  { id: "no25", name: "No25 Plato", icon: "🏛", free: false, note: "Giriş ücreti platoya ödenir." },
+  { id: "anka", name: "Anka Plato", icon: "🏛", free: false, note: "Giriş ücreti platoya ödenir." },
   {
     id: "own",
-    name: "Kendim ayarlayacağım",
+    name: "Açık alan / kendi mekânım",
     icon: "📍",
     free: false,
-    note: "Mekân ücreti ve organizasyonu çifte aittir.",
+    note: "Park, göl kenarı ya da sizin seçtiğiniz bir yer.",
   },
 ];
 
@@ -268,7 +269,7 @@ export const ADDONS: AddonDef[] = [
       "Salon girişi, ilk dans, kesim, oyunlar ve after party dahil tüm gecenin sinematik klibi.",
     icon: "🎥",
     price: PRICING.ADDON_SALON_FULL,
-    originalPrice: PRICING.SALON_FULL_LIST, // indirim: ₺7.200 → ₺6.000 (−%20)
+    originalPrice: PRICING.SALON_FULL_LIST, // ₺10.000 → ₺8.000 (−%20)
     badge: "KAMPANYA",
   },
   {
@@ -284,6 +285,8 @@ export const ADDONS: AddonDef[] = [
     description: "Düğün günü ham + kurgulu omuz kamera çekimi.",
     icon: "🎥",
     price: PRICING.ADDON_OMUZ,
+    originalPrice: PRICING.OMUZ_LIST,
+    badge: "KAMPANYA",
   },
   {
     id: "foto-ekevent",
@@ -341,7 +344,7 @@ export type ResolvedAddonPricing = {
 };
 
 /**
- * Addon fiyatını çözer. Salon Full HER pakette aynı: ~8.500 → 6.000 (kazanç 2.500).
+ * Addon fiyatını çözer. Salon Full HER pakette aynı: 10.000 → 8.000 (kazanç 2.000).
  * (P3'e özel "yükseltme farkı" indirimi kaldırıldı — Mücahit kararı.)
  */
 export function resolveAddonPricing(
@@ -386,7 +389,7 @@ export function getAvailability(iso: string) {
 
 /** Aciliyet bandı için kampanya son tarihi (her ay elle güncellenir) */
 export const CAMPAIGN = {
-  deadlineLabel: "31 Ağustos",
+  deadlineLabel: "31 Aralık",
   /** Paket 2 sosyal kanıt satırı — Mücahit gerçek orana göre günceller */
   featuredSocialProof: "Çiftlerin %68'i bu paketi seçiyor",
   /** Adım 3 güven bloğu — gerçek sayıyla güncelleyin */
